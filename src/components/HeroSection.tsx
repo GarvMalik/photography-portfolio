@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { PhotoPlaceholder } from "@/components/ui/PhotoPlaceholder";
+import { introWillPlay, prefersReducedMotion } from "@/lib/intro";
 import { Lightbox, type LightboxState } from "@/components/ui/Lightbox";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -27,21 +28,21 @@ const FIELD = [
   { x: 38, y:  2,  rot:  1, w: "clamp(80px,8vw,120px)",  depth: 0.9, src: "/images/best-of-all/best-24.webp" },
   { x: 72, y:  6,  rot: -3, w: "clamp(72px,7vw,108px)",  depth: 0.7, src: "/images/best-of-all/best-14.jpg" },
   { x: 88, y:  3,  rot:  2, w: "clamp(68px,6vw,102px)",  depth: 1.0, src: "/images/best-of-all/best-19.jpg" },
-  { x: 14, y: 20,  rot:  3, w: "clamp(104px,10vw,156px)",depth: 0.7, src: "/images/best-of-all/best-02.jpg" },
+  { x: 14, y: 20,  rot:  3, w: "clamp(104px,10vw,156px)",depth: 0.7, src: "/images/tampere-snow/tampere-snow-02.webp" },
   { x: 52, y: 17,  rot: -1, w: "clamp(82px,8vw,124px)",  depth: 0.8, src: "/images/best-of-all/best-16.jpg" },
   { x: 80, y: 22,  rot:  3, w: "clamp(90px,9vw,136px)",  depth: 0.5, src: "/images/best-of-all/best-09.jpg" },
   { x:  3, y: 38,  rot: -1, w: "clamp(88px,8vw,134px)",  depth: 0.9, src: "/images/finland/finland-04.jpg" },
-  { x: 32, y: 42,  rot:  4, w: "clamp(96px,9vw,144px)",  depth: 0.6, src: "/images/spain/spain-06.webp" },
-  { x: 64, y: 36,  rot: -2, w: "clamp(76px,7vw,114px)",  depth: 1.1, src: "/images/best-of-all/best-15.jpg" },
+  { x: 32, y: 42,  rot:  4, w: "clamp(96px,9vw,144px)",  depth: 0.6, src: "/images/thin-ice/thin-ice-01.webp" },
+  { x: 64, y: 36,  rot: -2, w: "clamp(76px,7vw,114px)",  depth: 1.1, src: "/images/light-trails/light-trails-01.webp" },
   // y 50 → 100
-  { x: 10, y: 54,  rot:  2, w: "clamp(100px,9vw,150px)", depth: 0.8, src: "/images/best-of-all/best-17.jpg" },
+  { x: 10, y: 54,  rot:  2, w: "clamp(100px,9vw,150px)", depth: 0.8, src: "/images/tampere-snow/tampere-snow-01.webp" },
   { x: 44, y: 58,  rot: -3, w: "clamp(86px,8vw,130px)",  depth: 0.6, src: "/images/india/india-08.webp" },
   { x: 76, y: 52,  rot:  1, w: "clamp(92px,9vw,138px)",  depth: 0.7, src: "/images/best-of-all/best-22.jpg" },
   { x:  1, y: 70,  rot: -2, w: "clamp(94px,9vw,142px)",  depth: 0.6, src: "/images/best-of-all/best-18.jpg" },
   { x: 28, y: 74,  rot:  3, w: "clamp(108px,10vw,162px)",depth: 0.5, src: "/images/spain/spain-40.jpg" },
-  { x: 60, y: 68,  rot: -1, w: "clamp(80px,8vw,120px)",  depth: 0.9, src: "/images/best-of-all/best-03.jpg" },
+  { x: 60, y: 68,  rot: -1, w: "clamp(80px,8vw,120px)",  depth: 0.9, src: "/images/neon/neon-01.webp" },
   { x: 84, y: 72,  rot:  2, w: "clamp(88px,8vw,132px)",  depth: 0.7, src: "/images/best-of-all/best-08.webp" },
-  { x: 16, y: 88,  rot: -3, w: "clamp(84px,8vw,126px)",  depth: 0.8, src: "/images/finland/finland-02.webp" },
+  { x: 16, y: 88,  rot: -3, w: "clamp(84px,8vw,126px)",  depth: 0.8, src: "/images/tampere-snow/tampere-snow-03.webp" },
   { x: 50, y: 84,  rot:  1, w: "clamp(96px,9vw,146px)",  depth: 0.6, src: "/images/best-of-all/best-12.jpg" },
   { x: 80, y: 90,  rot: -2, w: "clamp(78px,7vw,118px)",  depth: 1.0, src: "/images/best-of-all/best-20.jpg" },
   // y 100 → 155
@@ -52,15 +53,15 @@ const FIELD = [
   { x: 54, y: 120, rot:  3, w: "clamp(86px,8vw,130px)",  depth: 0.8, src: "/images/best-of-all/best-10.webp" },
   { x: 84, y: 126, rot: -3, w: "clamp(90px,9vw,136px)",  depth: 0.6, src: "/images/best-of-all/best-23.webp" },
   // y 155 → 210
-  { x:  4, y: 158, rot:  2, w: "clamp(88px,8vw,132px)",  depth: 0.7, src: "/images/best-of-all/best-07.webp" },
-  { x: 38, y: 162, rot: -1, w: "clamp(96px,9vw,144px)",  depth: 0.9, src: "/images/spain/spain-06.webp" },
-  { x: 70, y: 156, rot:  3, w: "clamp(80px,8vw,120px)",  depth: 0.6, src: "/images/best-of-all/best-02.jpg" },
-  { x: 18, y: 180, rot: -2, w: "clamp(92px,9vw,140px)",  depth: 0.8, src: "/images/best-of-all/best-16.jpg" },
-  { x: 52, y: 184, rot:  1, w: "clamp(84px,8vw,126px)",  depth: 0.5, src: "/images/finland/finland-04.jpg" },
-  { x: 82, y: 178, rot: -3, w: "clamp(88px,8vw,132px)",  depth: 0.7, src: "/images/best-of-all/best-09.jpg" },
+  { x:  4, y: 158, rot:  2, w: "clamp(88px,8vw,132px)",  depth: 0.7, src: "/images/best-of-all/best-02.jpg" },
+  { x: 38, y: 162, rot: -1, w: "clamp(96px,9vw,144px)",  depth: 0.9, src: "/images/best-of-all/best-15.jpg" },
+  { x: 70, y: 156, rot:  3, w: "clamp(80px,8vw,120px)",  depth: 0.6, src: "/images/spain/spain-06.webp" },
+  { x: 18, y: 180, rot: -2, w: "clamp(92px,9vw,140px)",  depth: 0.8, src: "/images/best-of-all/best-17.jpg" },
+  { x: 52, y: 184, rot:  1, w: "clamp(84px,8vw,126px)",  depth: 0.5, src: "/images/best-of-all/best-03.jpg" },
+  { x: 82, y: 178, rot: -3, w: "clamp(88px,8vw,132px)",  depth: 0.7, src: "/images/finland/finland-02.webp" },
 ];
 
-const PRELOADER_DELAY = 4.6; // the 3D intro runs first
+const PRELOADER_DELAY = 4.6; // when the 3D intro runs first
 
 export function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -76,6 +77,7 @@ export function HeroSection() {
 
   // ── Entrance + damped cursor parallax ──────────────────────────
   useEffect(() => {
+    const delay = introWillPlay() ? PRELOADER_DELAY : 0.1;
     FIELD.forEach((p, i) => {
       const el = photoRefs.current[i];
       if (el) gsap.set(el, { rotation: p.rot });
@@ -86,15 +88,17 @@ export function HeroSection() {
       if (!el) return;
       gsap.fromTo(el,
         { opacity: 0, y: 18 },
-        { opacity: 1, y: 0, duration: 1.3, delay: PRELOADER_DELAY + i * 0.04, ease: "power2.out" }
+        { opacity: 1, y: 0, duration: 1.3, delay: delay + i * 0.04, ease: "power2.out" }
       );
     });
 
     // hero text resolves out of a blur
     gsap.fromTo(textRef.current,
       { opacity: 0, y: 24, scale: 1.06, filter: "blur(16px)" },
-      { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 1.4, delay: PRELOADER_DELAY + 0.15, ease: "power3.out" }
+      { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 1.4, delay: delay + 0.15, ease: "power3.out" }
     );
+
+    if (prefersReducedMotion()) return;
 
     // Damped parallax — photos drift gently toward the pointer, never follow it.
     const target = { x: 0, y: 0 }, curOff = { x: 0, y: 0 };
@@ -138,7 +142,16 @@ export function HeroSection() {
       // the typography rises slower — it passes in front of the photos
       tl.to(textRef.current,   { yPercent: -46, ease: "power1.in" }, 0);
     }, sectionRef);
-    return () => ctx.revert();
+
+    // Arriving on /#section: the pin above adds height after the browser has
+    // already jumped, so land on the target again once layout is settled.
+    const id = window.location.hash.slice(1);
+    const jump = id ? window.setTimeout(() => {
+      ScrollTrigger.refresh();
+      document.getElementById(id)?.scrollIntoView();
+    }, 150) : 0;
+
+    return () => { window.clearTimeout(jump); ctx.revert(); };
   }, []);
 
   return (
@@ -165,7 +178,7 @@ export function HeroSection() {
             ref={el => { photoRefs.current[i] = el as HTMLDivElement | null; }}
             onClick={e => openPhoto(e as unknown as React.MouseEvent<HTMLButtonElement>, p.src)}
             data-cursor data-cursor-label="OPEN"
-            aria-label="Open photo"
+            aria-label={`Open photo ${i + 1} of ${FIELD.length}`}
             style={{
               position: "absolute", left: `${p.x}%`, top: `${p.y}%`,
               width: p.w, willChange: "transform",

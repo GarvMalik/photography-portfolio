@@ -113,6 +113,9 @@ export function Lightbox({ state, onClose }: { state: LightboxState; onClose: ()
     <div
       ref={backdropRef}
       onClick={onBackdropClick}
+      role="dialog"
+      aria-modal="true"
+      aria-label={state.caption ?? "Photo"}
       data-cursor data-cursor-label={zoom > 1.1 ? "RESET" : "CLOSE"}
       style={{
         position: "fixed", inset: 0, zIndex: 480,

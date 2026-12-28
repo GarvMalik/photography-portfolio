@@ -20,6 +20,7 @@ export function StatementSection() {
   const attrRef    = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    const ctx = gsap.context(() => {
     const trigger = { trigger: sectionRef.current, start: "top 70%" };
 
     lineRefs.current.forEach((line, i) => {
@@ -41,6 +42,8 @@ export function StatementSection() {
       { opacity: 1, y: 0, duration: 0.8, delay: 0.6,
         ease: "power3.out", scrollTrigger: trigger }
     );
+    });
+    return () => ctx.revert();
   }, []);
 
   return (

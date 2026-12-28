@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { FilmReelViewer } from "@/components/FilmReelViewer";
@@ -8,10 +9,36 @@ import { collectionToFrames, type Collection } from "@/lib/reel";
 gsap.registerPlugin(ScrollTrigger);
 
 // Themed series — cross-cut the locations. Each opens a real gallery.
-const SERIES: (Collection & { cover: string; coverRatio: "2/3" | "3/4" | "4/3" })[] = [
+const SERIES: (Collection & { cover: string; coverRatio: "2/3" | "3/2" | "3/4" | "4/3" })[] = [
+  {
+    id: "light-trails", title: "Light Trails", country: "Camera in Motion",
+    year: "2026", cover: "/images/light-trails/light-trails-04.webp", coverRatio: "2/3",
+    photos: [
+      { src: "/images/light-trails/light-trails-01.webp", ratio: "3/2", alt: "A petrol station sign smeared into waves of pink and orange light" },
+      { src: "/images/light-trails/light-trails-02.webp", ratio: "3/2", alt: "A petrol station sign spun around its centre against blue dusk" },
+      { src: "/images/light-trails/light-trails-03.webp", ratio: "3/2", alt: "A petrol station sign dissolving into ripples of light" },
+      { src: "/images/light-trails/light-trails-04.webp", ratio: "2/3", alt: "A petrol station sign fanned out in a half turn" },
+      { src: "/images/light-trails/light-trails-05.webp", ratio: "3/2", alt: "A petrol station sign stretched sideways into bars of light" },
+      { src: "/images/light-trails/light-trails-06.webp", ratio: "2/3", alt: "A petrol station sign rotating against a deep blue sky" },
+    ],
+  },
+  {
+    id: "neon-hours", title: "Neon Hours", country: "Indoors, After Dark",
+    year: "2026", cover: "/images/neon/neon-01.webp", coverRatio: "3/2",
+    photos: [
+      { src: "/images/neon/neon-01.webp", ratio: "3/2", alt: "A row of vintage arcade cabinets under pink light" },
+      { src: "/images/neon/neon-02.webp", ratio: "3/2", alt: "An arcade cabinet beside a cartoon mural in blue light" },
+      { src: "/images/neon/neon-03.webp", ratio: "3/2", alt: "A neon bar sign above a glowing green menu board" },
+      { src: "/images/neon/neon-04.webp", ratio: "3/2", alt: "A pink neon sign above an arcade marquee" },
+      { src: "/images/neon/neon-05.webp", ratio: "3/2", alt: "Bottles on a red-lit shelf behind a bar" },
+      { src: "/images/neon/neon-06.webp", ratio: "3/2", alt: "A lantern in front of an amber mural of mountains and cranes" },
+      { src: "/images/neon/neon-07.webp", ratio: "2/3", alt: "A dark fabric awning printed with white blossoms, lanterns behind" },
+      { src: "/images/neon/neon-08.webp", ratio: "2/3", alt: "A caged lamp glowing red against a brick wall" },
+    ],
+  },
   {
     id: "aurora-frost", title: "Aurora & Frost", country: "Nordic Winter",
-    year: "2024", frames: "08", cover: "/images/finland/finland-11.jpg", coverRatio: "3/4",
+    year: "2024", cover: "/images/finland/finland-11.jpg", coverRatio: "3/4",
     photos: [
       { src: "/images/best-of-all/best-09.jpg",  ratio: "3/4" },
       { src: "/images/finland/finland-11.jpg",   ratio: "4/3" },
@@ -25,7 +52,7 @@ const SERIES: (Collection & { cover: string; coverRatio: "2/3" | "3/4" | "4/3" }
   },
   {
     id: "modernisme", title: "Modernisme", country: "Gaudí's Barcelona",
-    year: "2024", frames: "07", cover: "/images/spain/spain-29.webp", coverRatio: "3/4",
+    year: "2024", cover: "/images/spain/spain-29.webp", coverRatio: "3/4",
     photos: [
       { src: "/images/spain/spain-03.jpg", ratio: "3/4" },
       { src: "/images/spain/spain-29.webp", ratio: "3/4" },
@@ -38,7 +65,7 @@ const SERIES: (Collection & { cover: string; coverRatio: "2/3" | "3/4" | "4/3" }
   },
   {
     id: "golden-hour", title: "Golden Hour", country: "Last Light",
-    year: "2024", frames: "08", cover: "/images/spain/spain-40.jpg", coverRatio: "4/3",
+    year: "2024", cover: "/images/spain/spain-40.jpg", coverRatio: "4/3",
     photos: [
       { src: "/images/spain/spain-43.webp",     ratio: "4/3" },
       { src: "/images/spain/spain-40.jpg",     ratio: "4/3" },
@@ -52,7 +79,7 @@ const SERIES: (Collection & { cover: string; coverRatio: "2/3" | "3/4" | "4/3" }
   },
   {
     id: "in-bloom", title: "In Bloom", country: "Still Life",
-    year: "2024", frames: "06", cover: "/images/best-of-all/best-14.jpg", coverRatio: "3/4",
+    year: "2024", cover: "/images/best-of-all/best-14.jpg", coverRatio: "3/4",
     photos: [
       { src: "/images/best-of-all/best-14.jpg", ratio: "3/4" },
       { src: "/images/best-of-all/best-10.webp", ratio: "3/4" },
@@ -64,7 +91,7 @@ const SERIES: (Collection & { cover: string; coverRatio: "2/3" | "3/4" | "4/3" }
   },
   {
     id: "after-dark", title: "After Dark", country: "Night Studies",
-    year: "2023", frames: "06", cover: "/images/india/india-11.webp", coverRatio: "4/3",
+    year: "2023 – 26", cover: "/images/india/india-11.webp", coverRatio: "4/3",
     photos: [
       { src: "/images/india/india-11.webp",     ratio: "4/3" },
       { src: "/images/spain/spain-24.jpg",     ratio: "3/4" },
@@ -72,6 +99,8 @@ const SERIES: (Collection & { cover: string; coverRatio: "2/3" | "3/4" | "4/3" }
       { src: "/images/finland/finland-08.webp", ratio: "4/3" },
       { src: "/images/india/india-12.webp",     ratio: "4/3" },
       { src: "/images/india/india-13.webp",     ratio: "4/3" },
+      { src: "/images/night/night-01.webp",     ratio: "3/2", alt: "A brick building lit gold below a tower vanishing into fog" },
+      { src: "/images/night/night-02.webp",     ratio: "3/2", alt: "City glow on the horizon beyond a dark forest under stars" },
     ],
   },
 ];
@@ -88,7 +117,10 @@ export function SeriesSection() {
   const [active, setActive] = useState<Collection | null>(null);
 
   useEffect(() => {
-    const trigger = { trigger: sectionRef.current, start: "top 72%" };
+    const section  = sectionRef.current!;
+    const rowsWrap = rowsWrapRef.current!;
+    const trigger = { trigger: section, start: "top 72%" };
+    const ctx = gsap.context(() => {
 
     gsap.fromTo(headRef.current,
       { opacity: 0, y: 12 },
@@ -101,17 +133,17 @@ export function SeriesSection() {
           ease: "power3.out", scrollTrigger: trigger }
       );
     });
+    });
 
     // ── Hover image reveal ──────────────────────────────────────────
     const wrap = imgWrapRef.current!;
 
     const onMouseMove = (e: MouseEvent) => {
       if (activeIdx.current < 0) return;
-      const section = sectionRef.current!.getBoundingClientRect();
-      const relY = e.clientY - section.top;
+      const relY = e.clientY - section.getBoundingClientRect().top;
       gsap.to(wrap, { y: relY - wrap.offsetHeight / 2, duration: 0.6, ease: "power3.out" });
     };
-    sectionRef.current?.addEventListener("mousemove", onMouseMove);
+    section.addEventListener("mousemove", onMouseMove);
 
     rowRefs.current.forEach((row, i) => {
       if (!row) return;
@@ -139,11 +171,12 @@ export function SeriesSection() {
       activeIdx.current = -1;
       gsap.to(wrap, { clipPath: "inset(0% 0% 0% 100%)", duration: 0.4, ease: "power3.in" });
     };
-    rowsWrapRef.current?.addEventListener("mouseleave", onLeave);
+    rowsWrap.addEventListener("mouseleave", onLeave);
 
     return () => {
-      sectionRef.current?.removeEventListener("mousemove", onMouseMove);
-      rowsWrapRef.current?.removeEventListener("mouseleave", onLeave);
+      ctx.revert();
+      section.removeEventListener("mousemove", onMouseMove);
+      rowsWrap.removeEventListener("mouseleave", onLeave);
     };
   }, []);
 
@@ -172,16 +205,15 @@ export function SeriesSection() {
         }}>
           <div style={{ position: "relative", aspectRatio: "3 / 4", overflow: "hidden", background: "#e9e6df" }}>
             {SERIES.map((s, i) => (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
+              <Image
                 key={s.id}
                 ref={el => { imgInnerRef.current[i] = el; }}
                 src={s.cover}
-                alt={s.title}
-                loading="lazy"
+                alt=""
+                fill
+                sizes="340px"
                 style={{
-                  position: "absolute", inset: 0, width: "100%", height: "100%",
-                  objectFit: "cover", display: "block",
+                  objectFit: "cover",
                   opacity: 0, transform: "scale(1.03)", willChange: "opacity, transform",
                 }}
               />
@@ -235,7 +267,7 @@ export function SeriesSection() {
 
               <div style={{ display: "flex", alignItems: "center", gap: "2rem" }}>
                 <span className="series-dim caps tracked series-row-meta" style={{ fontSize: "9px", color: "var(--c-fg-3)" }}>
-                  {s.frames} frames · {s.year}
+                  {s.photos.length} frames · {s.year}
                 </span>
                 <span className="series-arrow" style={{ fontSize: "1.2rem", lineHeight: 1 }}>→</span>
               </div>

@@ -1,14 +1,16 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import gsap from "gsap";
+import { introWillPlay } from "@/lib/intro";
 import { PhotoPlaceholder } from "@/components/ui/PhotoPlaceholder";
 import { EyeLogo } from "@/components/ui/EyeLogo";
 
 const NAV_ITEMS = [
-  { label: "Work",       href: "#work",      n: "01", ratio: "3/4" as const, src: "/images/best-of-all/best-09.jpg" },
-  { label: "Stories",    href: "#stories",   n: "02", ratio: "3/4" as const, src: "/images/spain/spain-29.webp" },
-  { label: "Dispatches", href: "#dispatches", n: "03", ratio: "3/4" as const, src: "/images/india/india-04.jpg" },
-  { label: "Series",     href: "#series",    n: "04", ratio: "3/4" as const, src: "/images/best-of-all/best-14.jpg" },
+  { label: "Work",       href: "/#work",      n: "01", ratio: "3/4" as const, src: "/images/best-of-all/best-09.jpg" },
+  { label: "Stories",    href: "/#stories",   n: "02", ratio: "3/4" as const, src: "/images/spain/spain-29.webp" },
+  { label: "Dispatches", href: "/#dispatches", n: "03", ratio: "3/4" as const, src: "/images/india/india-04.jpg" },
+  { label: "Series",     href: "/#series",    n: "04", ratio: "3/4" as const, src: "/images/best-of-all/best-14.jpg" },
 ];
 
 export function Nav() {
@@ -23,7 +25,7 @@ export function Nav() {
   useEffect(() => {
     gsap.fromTo(navRef.current,
       { opacity: 0, y: -14 },
-      { opacity: 1, y: 0, duration: 1.0, delay: 4.9, ease: "power3.out" }
+      { opacity: 1, y: 0, duration: 1.0, delay: introWillPlay() ? 4.9 : 0.1, ease: "power3.out" }
     );
   }, []);
 
@@ -45,7 +47,7 @@ export function Nav() {
         { y: 60, opacity: 0 },
         { y: 0, opacity: 1, duration: 0.7, stagger: 0.07, delay: 0.3, ease: "power4.out" }
       );
-    } else {
+    } else if (overlay.style.display !== "none") {
       // Wipe out upward
       gsap.to(overlay, {
         clipPath: "inset(0% 0% 100% 0%)",
@@ -84,6 +86,17 @@ export function Nav() {
 
   const close = () => setOpen(false);
 
+  // Already on the homepage: scroll to the section ourselves. Elsewhere the
+  // link navigates to /#section and the hero settles the final position.
+  const onItemClick = (e: React.MouseEvent, href: string) => {
+    close();
+    if (window.location.pathname !== "/") return;
+    e.preventDefault();
+    document.body.style.removeProperty("overflow");
+    window.history.replaceState(null, "", href);
+    document.getElementById(href.split("#")[1])?.scrollIntoView();
+  };
+
   // Close the menu on Escape
   useEffect(() => {
     if (!open) return;
@@ -109,14 +122,14 @@ export function Nav() {
         <span aria-hidden style={{ width: "60px" }} />
 
         {/* Centered eye logo */}
-        <a href="/" aria-label="Garv Malik — home" data-cursor style={{
+        <Link href="/" aria-label="Garv Malik — home" data-cursor style={{
           position: "absolute", left: "50%", top: "50%",
           transform: "translate(-50%, -50%)",
           color: "#fff", textDecoration: "none",
           display: "block",
         }}>
           <EyeLogo />
-        </a>
+        </Link>
 
         {/* MENU button */}
         <button
@@ -186,11 +199,11 @@ export function Nav() {
           {/* Nav links — left/center */}
           <div style={{ flex: 1 }}>
             {NAV_ITEMS.map((item, i) => (
-              <a
+              <Link
                 key={item.label}
                 ref={el => { itemRefs.current[i] = el; }}
                 href={item.href}
-                onClick={close}
+                onClick={e => onItemClick(e, item.href)}
                 onMouseEnter={() => onItemEnter(i)}
                 onMouseLeave={onItemLeave}
                 data-cursor
@@ -218,7 +231,7 @@ export function Nav() {
                 }}>
                   {item.label}
                 </span>
-              </a>
+              </Link>
             ))}
           </div>
 

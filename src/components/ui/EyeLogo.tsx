@@ -14,7 +14,6 @@ export function EyeLogo({
     <svg
       viewBox="0 0 120 78"
       width={size}
-      height="auto"
       className={className}
       fill="none"
       stroke="currentColor"
@@ -23,7 +22,7 @@ export function EyeLogo({
       strokeLinejoin="round"
       role="img"
       aria-label="Garv Malik"
-      style={{ display: "block", overflow: "visible" }}
+      style={{ display: "block", height: "auto", overflow: "visible" }}
     >
       {/* Lashes */}
       <path className="eye-stroke" pathLength={1} d="M30 16 L24 5" />

@@ -61,6 +61,13 @@
   to   { transform: translateX(0); }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 /* ── Shimmer (placeholders) ────────────────────────── */
 @keyframes shimmer {
   0%   { background-position:  200% 0; }

@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { FilmReelViewer } from "@/components/FilmReelViewer";
@@ -12,11 +13,50 @@ gsap.registerPlugin(ScrollTrigger);
 
 const COLLECTIONS: Collection[] = [
   {
+    id: "tampere-snow",
+    title: "Tampere in Snow",
+    country: "Finland",
+    year: "2026",
+    photos: [
+      { src: "/images/tampere-snow/tampere-snow-02.webp", ratio: "3/2", alt: "A red Tampere tram bound for Hervanta beside a snowy path" },
+      { src: "/images/tampere-snow/tampere-snow-01.webp", ratio: "3/2", alt: "Street lamps glowing over a snow-covered forest path at night" },
+      { src: "/images/tampere-snow/tampere-snow-03.webp", ratio: "2/3", alt: "A snow-covered bicycle in front of blurred city lights" },
+      { src: "/images/tampere-snow/tampere-snow-04.webp", ratio: "3/2", alt: "The red entrance gate of the Tampere Christmas market at night" },
+      { src: "/images/tampere-snow/tampere-snow-05.webp", ratio: "3/2", alt: "A lit yellow bell tower behind a garlanded market stall" },
+      { src: "/images/tampere-snow/tampere-snow-06.webp", ratio: "2/3", alt: "Hand-dipped candles hanging above a Christmas market stall" },
+      { src: "/images/tampere-snow/tampere-snow-07.webp", ratio: "4/3", alt: "A red-brick mill and its chimney in low winter sun" },
+      { src: "/images/tampere-snow/tampere-snow-08.webp", ratio: "3/2", alt: "A water tower with red warning lights above snow-covered cars" },
+      { src: "/images/tampere-snow/tampere-snow-09.webp", ratio: "2/3", alt: "Footprints leading down a white path between tall spruces" },
+      { src: "/images/tampere-snow/tampere-snow-10.webp", ratio: "3/2", alt: "A leaning birch at the snowy edge of a frozen lake" },
+      { src: "/images/tampere-snow/tampere-snow-11.webp", ratio: "3/2", alt: "Figures blurred by a long exposure around a campfire in the snow" },
+      { src: "/images/tampere-snow/tampere-snow-12.webp", ratio: "3/4", alt: "A yellow apartment block half in winter sun" },
+      { src: "/images/tampere-snow/tampere-snow-13.webp", ratio: "3/2", alt: "A bright orange apartment building against a grey-blue sky" },
+      { src: "/images/tampere-snow/tampere-snow-14.webp", ratio: "3/2", alt: "Street lights strung between buildings under a blue sky" },
+    ],
+  },
+  {
+    id: "thin-ice",
+    title: "Thin Ice",
+    country: "Finland",
+    year: "2026",
+    photos: [
+      { src: "/images/thin-ice/thin-ice-03.webp", ratio: "3/2", alt: "The sun bursting through bare trees over a frozen lake" },
+      { src: "/images/thin-ice/thin-ice-01.webp", ratio: "3/2", alt: "A turquoise rowing boat and a white one pulled ashore beside a frozen lake" },
+      { src: "/images/thin-ice/thin-ice-02.webp", ratio: "3/2", alt: "Lights on the far shore of a frozen lake at night" },
+      { src: "/images/thin-ice/thin-ice-04.webp", ratio: "3/2", alt: "A single pine silhouetted against golden ice" },
+      { src: "/images/thin-ice/thin-ice-05.webp", ratio: "3/2", alt: "A fallen birch locked into dark lake ice" },
+      { src: "/images/thin-ice/thin-ice-06.webp", ratio: "3/2", alt: "A fallen birch reaching over the ice, seen between trunks" },
+      { src: "/images/thin-ice/thin-ice-07.webp", ratio: "3/2", alt: "Sunlight reflected on ice behind lakeside trees" },
+      { src: "/images/thin-ice/thin-ice-08.webp", ratio: "3/2", alt: "A half-frozen bay edged with reeds and pines" },
+      { src: "/images/thin-ice/thin-ice-09.webp", ratio: "3/2", alt: "A small red cabin across a grey frozen lake" },
+      { src: "/images/thin-ice/thin-ice-10.webp", ratio: "3/2", alt: "A lone pine above snow-covered boats and red undergrowth" },
+    ],
+  },
+  {
     id: "barcelona",
     title: "Barcelona",
     country: "Spain",
     year: "2025",
-    frames: "23",
     photos: [
       { src: "/images/spain/spain-01.jpg",  ratio: "4/3"  }, // city from above
       { src: "/images/spain/spain-03.jpg",  ratio: "3/4"  }, // Park Güell
@@ -48,7 +88,6 @@ const COLLECTIONS: Collection[] = [
     title: "Finland",
     country: "Suomi",
     year: "2025 – present",
-    frames: "18",
     photos: [
       { src: "/images/finland/finland-01.webp", ratio: "3/4"  },
       { src: "/images/finland/finland-02.webp", ratio: "4/3"  },
@@ -75,7 +114,6 @@ const COLLECTIONS: Collection[] = [
     title: "India",
     country: "Himachal Pradesh",
     year: "2023",
-    frames: "12",
     photos: [
       { src: "/images/india/india-04.jpg", ratio: "4/3"  }, // mountain ridge
       { src: "/images/india/india-02.jpg", ratio: "4/3"  }, // barren valley
@@ -96,7 +134,6 @@ const COLLECTIONS: Collection[] = [
     title: "BML Munjal",
     country: "Gurgaon, India",
     year: "2020–24",
-    frames: "12",
     photos: [
       { src: "/images/bml-life/bml-11.jpg", ratio: "3/4"  },
       { src: "/images/bml-life/bml-13.jpg", ratio: "4/3"  },
@@ -115,6 +152,8 @@ const COLLECTIONS: Collection[] = [
 ];
 
 const TAGS: Record<string, string[]> = {
+  "tampere-snow": ["Winter", "City", "Night"],
+  "thin-ice": ["Lakes", "Forest", "Low sun"],
   barcelona: ["Gaudí", "Gothic", "Coast"],
   finland:   ["Tampere", "Seasons", "Lakes"],
   india: ["Mountains", "Forest", "Altitude"],
@@ -122,6 +161,8 @@ const TAGS: Record<string, string[]> = {
 };
 
 const DESCRIPTIONS: Record<string, string> = {
+  "tampere-snow": "Trams running out to Hervanta, the Christmas market lit against a black sky, and a forest path that stays bright long after the sun has gone.",
+  "thin-ice": "Lakes on the edge of freezing. Boats already pulled ashore, a birch locked in where it fell, and a sun that barely clears the treeline before it leaves again.",
   barcelona: "The city never stops moving. Gaudí's bones bent into the skyline, the Gothic quarter folding in on itself, and the harbour going gold every evening while strangers walked through it like they owned the light.",
   finland:   "One city, every season. Tampere sits on the rapids between two lakes — green and loud in autumn, white and silent by January. You begin to understand why the Finns don't need to speak. The light here is low, long, and patient.",
   india: "The air thins and the noise drops away. Deodar forests, snow on the far peaks, a town stacked up a hillside. You drive through the night to get there and the mountains don't even notice you arrived.",
@@ -138,6 +179,7 @@ export function TripsSection() {
   const [pending, setPending] = useState<{ origin: { x: number; y: number }; col: Collection } | null>(null);
 
   useEffect(() => {
+    const ctx = gsap.context(() => {
     gsap.fromTo(headRef.current,
       { opacity: 0, y: 16 },
       { opacity: 1, y: 0, duration: 0.9, ease: "power3.out",
@@ -150,6 +192,8 @@ export function TripsSection() {
           scrollTrigger: { trigger: sectionRef.current, start: "top 72%" } }
       );
     });
+    });
+    return () => ctx.revert();
   }, []);
 
   // Phase 1 — press the framed print, then begin the staged transition
@@ -194,7 +238,7 @@ export function TripsSection() {
         {/* Cards — framed prints */}
         <div style={{
           display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))",
+          gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, max(300px, 30%)), 1fr))",
           gap: "clamp(18px, 2.6vw, 40px)",
         }}>
           {COLLECTIONS.map((col, i) => (
@@ -209,7 +253,7 @@ export function TripsSection() {
                 }}
                 role="button"
                 tabIndex={0}
-                aria-label={`${col.title} collection, ${col.frames} frames. Open`}
+                aria-label={`${col.title} collection, ${col.photos.length} frames. Open`}
                 data-cursor
                 data-cursor-label="OPEN"
                 style={{
@@ -217,10 +261,10 @@ export function TripsSection() {
                   padding: "7% 7% 0", willChange: "transform",
                 }}
               >
-                <div style={{ aspectRatio: "4 / 3", overflow: "hidden", background: "#e9e6df" }}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={col.photos[0].src} alt={col.title} loading="lazy"
-                       style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
+                <div style={{ position: "relative", aspectRatio: "4 / 3", overflow: "hidden", background: "#e9e6df" }}>
+                  <Image src={col.photos[0].src as string} alt={col.photos[0].alt ?? col.title} fill
+                         sizes="(max-width: 700px) 86vw, (max-width: 1040px) 43vw, 28vw"
+                         style={{ objectFit: "cover" }} />
                 </div>
                 {/* Placard on the bottom mat */}
                 <div style={{ padding: "7% 4% 9%", textAlign: "center" }}>
@@ -234,7 +278,7 @@ export function TripsSection() {
                     fontSize: "8px", letterSpacing: "0.26em", textTransform: "uppercase",
                     color: "rgba(18,16,12,0.5)", marginTop: "7px",
                   }}>
-                    {col.country} · {col.year} · {col.frames} frames
+                    {col.country} · {col.year} · {col.photos.length} frames
                   </div>
                 </div>
               </div>

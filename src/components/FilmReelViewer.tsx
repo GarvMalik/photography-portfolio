@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState, useCallback, type CSSProperties } from "react";
+import Image from "next/image";
 import gsap from "gsap";
 import type { ReelFrame } from "@/lib/reel";
 
@@ -12,6 +13,11 @@ interface Props {
 }
 
 const clamp = (n: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, n));
+
+const measure = () => {
+  const w = clamp(window.innerWidth * 0.46, 240, 540);
+  return { w, h: w * (2 / 3), spacing: w * 0.66 };
+};
 
 export function FilmReelViewer({
   frames, startIndex = 0, variant = "minimal", collectionTitle, onClose,
@@ -38,12 +44,10 @@ export function FilmReelViewer({
   const contextLabel = collectionTitle ?? "Selected Works";
 
   // Frame geometry (responsive)
-  const geomRef = useRef({ w: 460, h: 307, spacing: 300 });
-  const setGeom = useCallback(() => {
-    const vw = window.innerWidth;
-    const w = clamp(vw * 0.46, 240, 540);
-    geomRef.current = { w, h: w * (2 / 3), spacing: w * 0.66 };
-  }, []);
+  // state sizes the frames, the ref feeds the animation loop. The viewer only
+  // ever mounts from a click, so window is available for the first render.
+  const [geom, setGeom] = useState(measure);
+  const geomRef = useRef(geom);
 
   // ── Position every visible frame from the float index ──────────────
   const render = useCallback(() => {
@@ -97,7 +101,6 @@ export function FilmReelViewer({
 
   // ── Entrance ───────────────────────────────────────────────────────
   useEffect(() => {
-    setGeom();
     render();
     const tl = gsap.timeline();
     tl.fromTo(rootRef.current, { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" });
@@ -106,10 +109,14 @@ export function FilmReelViewer({
       { scale: 1, y: 0, duration: 0.9, ease: "power3.out" }, 0.05);
     document.body.style.overflow = "hidden";
 
-    const onResize = () => { setGeom(); render(); };
+    const onResize = () => { geomRef.current = measure(); setGeom(geomRef.current); render(); };
     window.addEventListener("resize", onResize);
     return () => { window.removeEventListener("resize", onResize); document.body.style.overflow = ""; };
-  }, [render, setGeom]);
+  }, [render]);
+
+  const handleClose = useCallback(() => {
+    gsap.to(rootRef.current, { opacity: 0, duration: 0.4, ease: "power2.in", onComplete: onClose });
+  }, [onClose]);
 
   // ── Keyboard ───────────────────────────────────────────────────────
   useEffect(() => {
@@ -125,11 +132,7 @@ export function FilmReelViewer({
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [next, prev, expanded, panelOpen]); // eslint-disable-line react-hooks/exhaustive-deps
-
-  const handleClose = useCallback(() => {
-    gsap.to(rootRef.current, { opacity: 0, duration: 0.4, ease: "power2.in", onComplete: onClose });
-  }, [onClose]);
+  }, [next, prev, expanded, panelOpen, handleClose]);
 
   // ── Drag / swipe ───────────────────────────────────────────────────
   const onPointerDown = (e: React.PointerEvent) => {
@@ -263,11 +266,11 @@ export function FilmReelViewer({
                 ref={el => { if (el) frameEls.current.set(i, el); else frameEls.current.delete(i); }}
                 style={{
                   position: "absolute", top: 0, left: 0,
-                  width: geomRef.current.w, height: geomRef.current.h,
+                  width: geom.w, height: geom.h,
                   willChange: "transform, opacity",
                 }}
               >
-                <ReelFrameEl src={fr.src} alt={fr.title ?? ""} />
+                <ReelFrameEl src={fr.src} alt={fr.alt ?? fr.title ?? ""} />
               </div>
             );
           })}
@@ -442,11 +445,10 @@ function ReelFrameEl({ src, alt }: { src: string; alt: string }) {
         background: "repeating-linear-gradient(to bottom, rgba(22,20,15,0.20) 0 3px, transparent 3px 9px)",
         opacity: 0.5, borderRadius: "2px",
       }} />
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={src} alt={alt} loading="lazy" style={{
-        width: "100%", height: "100%", objectFit: "cover", display: "block",
-        borderRadius: "3px",
-      }} />
+      <div style={{ position: "relative", width: "100%", height: "100%", overflow: "hidden", borderRadius: "3px" }}>
+        <Image src={src} alt={alt} fill sizes="(max-width: 520px) 240px, (max-width: 1174px) 46vw, 540px"
+               style={{ objectFit: "cover" }} />
+      </div>
     </div>
   );
 }
@@ -523,7 +525,7 @@ function ExpandedImageViewer({ frame, onClose }: { frame: ReelFrame; onClose: ()
       <img
         ref={imgRef}
         src={frame.src}
-        alt={frame.title ?? ""}
+        alt={frame.alt ?? frame.title ?? ""}
         onClick={e => e.stopPropagation()}
         onWheel={onWheel}
         onTouchStart={onTouchStart}
