@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Lightbox, type LightboxState } from "@/components/ui/Lightbox";
@@ -17,6 +18,7 @@ export function StoriesSection() {
   const [lb, setLb] = useState<LightboxState | null>(null);
 
   useEffect(() => {
+    const ctx = gsap.context(() => {
     gsap.fromTo(headRef.current,
       { opacity: 0, y: 14 },
       { opacity: 1, y: 0, duration: 0.9, ease: "power3.out",
@@ -29,6 +31,8 @@ export function StoriesSection() {
           scrollTrigger: { trigger: el, start: "top 85%" } }
       );
     });
+    });
+    return () => ctx.revert();
   }, []);
 
   const openImage = (e: React.MouseEvent<HTMLElement>, src: string, caption: string) => {
@@ -67,10 +71,10 @@ export function StoriesSection() {
               aria-label={`Expand ${story.title}`}
               style={{ position: "relative", padding: 0, border: "none", background: "none", cursor: "none", display: "block", width: "100%" }}
             >
-              <div style={{ aspectRatio: "4 / 3", overflow: "hidden", background: "var(--c-bg-3)" }}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={story.src} alt={story.title} loading="lazy"
-                     style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
+              <div style={{ position: "relative", aspectRatio: "4 / 3", overflow: "hidden", background: "var(--c-bg-3)" }}>
+                <Image src={story.src} alt={story.title} fill
+                       sizes="(max-width: 640px) 92vw, 48vw"
+                       style={{ objectFit: "cover" }} />
               </div>
               <span style={{
                 position: "absolute", top: "10px", left: "10px",

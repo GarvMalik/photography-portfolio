@@ -12,6 +12,7 @@ export function Footer() {
   const stmtRef = useRef<HTMLParagraphElement>(null);
 
   useEffect(() => {
+    const ctx = gsap.context(() => {
     const trigger = { trigger: nameRef.current, start: "top 85%" };
 
     gsap.fromTo(lineRef.current,
@@ -29,6 +30,8 @@ export function Footer() {
     gsap.fromTo(metaRef.current,
       { opacity: 0 }, { opacity: 1, duration: 0.8, delay: 0.6, scrollTrigger: trigger }
     );
+    });
+    return () => ctx.revert();
   }, []);
 
   return (

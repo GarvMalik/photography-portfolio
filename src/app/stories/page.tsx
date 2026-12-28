@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { Nav } from "@/components/ui/Nav";
 import { Footer } from "@/components/Footer";
@@ -70,10 +71,10 @@ export default function StoriesArchive() {
           {STORIES.map(story => (
             <Link key={story.slug} href={`/stories/${story.slug}`} data-cursor data-cursor-label="READ"
                   style={{ textDecoration: "none", cursor: "none", display: "block" }}>
-              <div style={{ aspectRatio: "4 / 3", overflow: "hidden", background: "var(--c-bg-3)", marginBottom: "1.25rem" }}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={story.src} alt={story.title} loading="lazy"
-                     style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
+              <div style={{ position: "relative", aspectRatio: "4 / 3", overflow: "hidden", background: "var(--c-bg-3)", marginBottom: "1.25rem" }}>
+                <Image src={story.src} alt={story.title} fill
+                       sizes="(max-width: 760px) 92vw, (max-width: 1200px) 46vw, 31vw"
+                       style={{ objectFit: "cover" }} />
               </div>
               <div style={{ display: "flex", gap: "1.25rem", marginBottom: "0.75rem" }}>
                 <span className="caps tracked text-dimmest" style={{ fontSize: "8px" }}>{story.n}</span>

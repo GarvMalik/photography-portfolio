@@ -1,16 +1,19 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 import gsap from "gsap";
+
+const FINE = "(pointer: fine)";
+const subscribe = (cb: () => void) => {
+  const mq = window.matchMedia(FINE);
+  mq.addEventListener("change", cb);
+  return () => mq.removeEventListener("change", cb);
+};
 
 export function CustomCursor() {
   const cursorRef = useRef<HTMLDivElement>(null);
   const labelRef  = useRef<HTMLSpanElement>(null);
   // Only on devices with a precise pointer — touch screens get the native cursor
-  const [enabled, setEnabled] = useState(false);
-
-  useEffect(() => {
-    if (window.matchMedia("(pointer: fine)").matches) setEnabled(true);
-  }, []);
+  const enabled = useSyncExternalStore(subscribe, () => window.matchMedia(FINE).matches, () => false);
 
   useEffect(() => {
     if (!enabled) return;

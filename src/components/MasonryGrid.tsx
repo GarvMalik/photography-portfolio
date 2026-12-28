@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { FilmReelViewer } from "@/components/FilmReelViewer";
@@ -17,20 +18,21 @@ export function MasonryGrid({ photos }: { photos: Photo[] }) {
   const [viewerStart, setViewerStart] = useState<number | null>(null);
   const [pending, setPending] = useState<{ origin: { x: number; y: number }; index: number } | null>(null);
 
-  const reelFrames: ReelFrame[] = photos.map(p => ({ src: p.src, title: p.label, type: p.type }));
+  const reelFrames: ReelFrame[] = photos.map(p => ({ src: p.src, title: p.label, alt: p.alt, type: p.type }));
 
   useEffect(() => {
     const items = itemRefs.current.filter(Boolean);
     if (!items.length) return;
     // opacity/clip only (no transform) so the CSS hover lift stays available
-    gsap.fromTo(items,
+    const tween = gsap.fromTo(items,
       { opacity: 0, clipPath: "inset(6% 6% 6% 6%)" },
       {
         opacity: 1, clipPath: "inset(0% 0% 0% 0%)", duration: 0.9, stagger: 0.06, ease: "power3.out",
         scrollTrigger: { trigger: gridRef.current, start: "top 82%" },
       }
     );
-    return () => ScrollTrigger.getAll().forEach(t => t.kill());
+    // only this grid's own trigger — killing all of them breaks other sections
+    return () => { tween.scrollTrigger?.kill(); tween.kill(); };
   }, []);
 
   // Phase 1 — click acknowledgement: the framed print presses in, then the
@@ -56,7 +58,7 @@ export function MasonryGrid({ photos }: { photos: Photo[] }) {
         display: "flex", justifyContent: "space-between", alignItems: "baseline",
         padding: "2.5rem var(--page-px) 1.5rem", borderBottom: "0.5px solid var(--c-border)",
       }}>
-        <span className="caps tracked text-dimmer" style={{ fontSize: "9px" }}>Selected work</span>
+        <h2 className="caps tracked text-dimmer" style={{ fontSize: "9px", margin: 0, fontWeight: 400 }}>Selected work</h2>
         <span className="caps tracked text-dimmest" style={{ fontSize: "9px" }}>
           {photos.length.toString().padStart(2, "0")} frames
         </span>
@@ -73,7 +75,7 @@ export function MasonryGrid({ photos }: { photos: Photo[] }) {
             <div key={photo.slug}
                  ref={el => { itemRefs.current[i] = el; }}
                  className="art-frame"
-                 role="link"
+                 role="button"
                  tabIndex={0}
                  aria-label={`${photo.label}, ${photo.type}. View photo`}
                  data-cursor
@@ -85,10 +87,10 @@ export function MasonryGrid({ photos }: { photos: Photo[] }) {
                    padding: "8.5% 8.5% 0", willChange: "transform",
                  }}>
               {/* the photograph */}
-              <div style={{ aspectRatio: "1 / 1", overflow: "hidden", background: "#e9e6df" }}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={photo.src} alt={photo.alt ?? photo.label} loading="lazy"
-                     style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
+              <div style={{ position: "relative", aspectRatio: "1 / 1", overflow: "hidden", background: "#e9e6df" }}>
+                <Image src={photo.src} alt={photo.alt ?? photo.label} fill
+                       sizes="(max-width: 460px) 80vw, (max-width: 720px) 42vw, 28vw"
+                       style={{ objectFit: "cover" }} />
               </div>
               {/* placard on the (larger) bottom mat */}
               <div style={{ padding: "11% 6% 13%", textAlign: "center" }}>

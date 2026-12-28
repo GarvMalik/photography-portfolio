@@ -8,9 +8,12 @@ export interface Photo {
   alt?:   string;
 }
 
-// Selected Work — a clean, uniform 3×3 grid (every tile cropped to the same
+// Selected Work — newest first, in a clean, uniform 3-column grid (every tile cropped to the same
 // aspect ratio for an even, gap-free layout).
 export const PHOTOS: Photo[] = [
+  { slug: "frame-10", src: "/images/tampere-snow/tampere-snow-01.webp", ratio: "3/2", label: "Lamplit Path", type: "Landscape", series: "Tampere", alt: "Street lamps glowing over a snow-covered forest path at night" },
+  { slug: "frame-11", src: "/images/thin-ice/thin-ice-01.webp", ratio: "3/2", label: "Ashore", type: "Landscape", series: "Thin Ice", alt: "A turquoise rowing boat and a white one pulled ashore beside a frozen lake" },
+  { slug: "frame-12", src: "/images/light-trails/light-trails-01.webp", ratio: "3/2", label: "Price per Litre", type: "Motion", series: "Light Trails", alt: "A petrol station sign smeared into waves of pink and orange light against a blue dusk" },
   { slug: "frame-01", src: "/images/finland/finland-04.jpg",   ratio: "4/3", label: "Tammerkoski", type: "Architecture", series: "Tampere",   alt: "Red-brick factory chimney rising over the Tammerkoski rapids" },
   { slug: "frame-02", src: "/images/best-of-all/best-09.jpg",  ratio: "3/4", label: "Northern Lights", type: "Landscape", series: "Nordic",    alt: "Aurora borealis glowing pink and green over a dark lake" },
   { slug: "frame-03", src: "/images/spain/spain-30.webp",       ratio: "3/4", label: "Barri Gòtic", type: "Architecture", series: "Barcelona", alt: "Gothic spires of the Barcelona Cathedral" },

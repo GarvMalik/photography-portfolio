@@ -1,18 +1,24 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { getImageProps } from "next/image";
 import gsap from "gsap";
+import { introWillPlay } from "@/lib/intro";
 
 // Photo panels that make up the ring (mix of the library)
 const PANELS = [
-  "/images/best-of-all/best-01.jpg", "/images/best-of-all/best-09.jpg",
+  "/images/tampere-snow/tampere-snow-02.webp", "/images/best-of-all/best-09.jpg",
   "/images/best-of-all/best-14.jpg", "/images/best-of-all/best-07.webp",
-  "/images/best-of-all/best-16.jpg", "/images/best-of-all/best-21.jpg",
+  "/images/light-trails/light-trails-04.webp", "/images/best-of-all/best-21.jpg",
   "/images/best-of-all/best-10.webp", "/images/spain/spain-29.webp",
-  "/images/best-of-all/best-12.jpg", "/images/best-of-all/best-22.jpg",
+  "/images/thin-ice/thin-ice-01.webp", "/images/best-of-all/best-22.jpg",
   "/images/finland/finland-07.webp", "/images/best-of-all/best-18.jpg",
-  "/images/india/india-04.jpg",      "/images/best-of-all/best-05.jpg",
+  "/images/india/india-04.jpg",      "/images/neon/neon-01.webp",
   "/images/best-of-all/best-20.jpg", "/images/spain/spain-40.jpg",
 ];
+
+// Panels are 116px wide — ask the image optimizer for thumbnails, not originals
+const thumb = (src: string) =>
+  getImageProps({ src, alt: "", width: 256, height: 384 }).props.src;
 
 const N = PANELS.length;
 const STEP = 360 / N;
@@ -26,10 +32,10 @@ export function IntroReveal() {
   const [done, setDone] = useState(false);
 
   useEffect(() => {
-    // Skip intro if it has already played this session
-    if (sessionStorage.getItem("introPlayed")) {
-      setDone(true);
-      return;
+    // Skip if it already played this session, or the visitor prefers less motion
+    if (!introWillPlay()) {
+      const raf = requestAnimationFrame(() => setDone(true));
+      return () => cancelAnimationFrame(raf);
     }
     document.body.style.overflow = "hidden";
 
@@ -155,7 +161,7 @@ export function IntroReveal() {
                     style={{
                       position: "relative",
                       width: "100%", height: "100%",
-                      backgroundImage: `url("${src}")`,
+                      backgroundImage: `url("${thumb(src)}")`,
                       backgroundSize: "cover",
                       backgroundPosition: "center",
                       borderRadius: "2px",
