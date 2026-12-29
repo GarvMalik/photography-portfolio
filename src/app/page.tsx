@@ -17,12 +17,12 @@ export default function Home() {
       <Nav />
       <HeroSection />
       <Marquee
-        text="ARCHITECTURE • STREET • LANDSCAPE • PEOPLE • LIGHT • MEMORY • "
+        text="TRAMS • FROZEN LAKES • ARCADES • MOUNTAINS • ROOFTOPS • LOW SUN • "
       />
       <MasonryGrid photos={PHOTOS} />
       <StatementSection />
       <Marquee
-        text="LIGHT • SHADOW • FORM • PLACE • TIME • MEMORY • "
+        text="TAMPERE • BARCELONA • TARRAGONA • GURGAON • THE HIMALAYA • "
         direction="right"
         speed="slow"
       />

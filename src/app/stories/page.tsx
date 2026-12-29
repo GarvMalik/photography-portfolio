@@ -7,7 +7,7 @@ import { STORIES } from "@/lib/stories";
 
 export const metadata: Metadata = {
   title: "Stories",
-  description: "Field notes — the stories behind the photographs.",
+  description: "Short notes on how some of the photographs happened.",
 };
 
 export default function StoriesArchive() {

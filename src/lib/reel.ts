@@ -28,6 +28,6 @@ export function collectionToFrames(c: Collection): ReelFrame[] {
       alt:      p.alt,
       location: c.country,
       date:     c.year,
-      caption:  `${c.title} — No. ${String(i + 1).padStart(2, "0")}`,
+      caption:  p.alt ?? `${c.title}, ${i + 1}`,
     }));
 }

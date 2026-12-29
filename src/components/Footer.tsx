@@ -57,7 +57,7 @@ export function Footer() {
         fontStyle: "italic",
         color: "var(--c-fg-2)",
       }}>
-        Everything here happened once — in a light that&rsquo;s already gone.
+        Thanks for looking. If one of these stays with you, write and tell me which.
       </p>
 
       {/* Massive name */}
@@ -87,7 +87,7 @@ export function Footer() {
       }}>
         <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
           <span className="caps tracked text-dimmest" style={{ fontSize: "9px" }}>
-            Hobby · Tampere, Finland
+            Based in Tampere, Finland
           </span>
           <a href="mailto:thegarvmalik@gmail.com" data-cursor
              style={{ fontSize: "9px", letterSpacing: "0.12em", color: "var(--c-fg-2)",
