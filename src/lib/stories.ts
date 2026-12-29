@@ -11,7 +11,7 @@ export interface Story {
   ratio:    "2/3" | "3/4" | "1/1" | "16/9" | "4/3";
   excerpt:  string;   // archive preview
   body:     string[]; // detail-page paragraphs
-  images:   string[]; // embedded images on the detail page
+  images:   { src: string; alt: string }[]; // embedded images on the detail page
 }
 
 export const STORIES: Story[] = [
@@ -20,54 +20,68 @@ export const STORIES: Story[] = [
     n: "001",
     title: "The Hour Before Dark",
     location: "Tampere, Finland",
-    year: "2024",
+    year: "2025",
     type: "Street",
     src: "/images/finland/finland-07.webp",
     ratio: "2/3",
-    excerpt: "The forty minutes before the street lamps kick in — that gap where the city forgets itself and becomes briefly, beautifully nobody's.",
+    excerpt: "There is a short stretch before the street lamps come on when an ordinary road in Tampere looks like somewhere else.",
     body: [
-      "There's a forty-minute window in Tampere, somewhere between November and March, where the day doesn't so much end as dissolve. The sky holds on to a last bruise of orange — not quite sunset, not yet dark — and in that gap everything softens. The shop fronts on Hämeenkatu go amber. The puddles catch what's left of the light and give it back wrong, like a bad print of something better.",
-      "People walk faster in that light. Not only because they're cold — though they are — but because there's something older in it, some animal memory that dark used to mean something. You can read it in the way shoulders rise, in how eyes drop to the pavement, in the particular hunch of someone who wants to be indoors before they can name why.",
-      "I was near the Tammerkoski rapids when the crosswalk emptied. Just for a second — maybe three frames' worth — four lanes of city became nobody's. Just the trees losing their colour and the tram lines going silver and the light pressing itself flat against everything it could reach. I pressed the shutter without deciding to.",
-      "That's usually when the real ones happen. When you've been standing in the cold long enough that the camera stops being a machine and starts being a hand. You stop composing and start reacting. The picture announces itself and all you have to do is be fast enough to agree with it. Most nights I'm not. That night I was.",
+      "In autumn and winter, Tampere gets about forty minutes between sunset and proper night. The sky stays orange at the edges while everything under it goes dim, and for a while the shop fronts on Hämeenkatu are brighter than the street. Puddles pick up whatever colour is left.",
+      "People walk faster then. Some of it is the cold. Some of it, I think, is just wanting to be indoors before it's fully dark. Shoulders go up, eyes go down, and hardly anyone looks at the sky, which is a shame, because the sky is doing most of the work.",
+      "The photograph at the top is from an evening like that. The crossing had just emptied and the whole street went orange at once: the houses, the trees, even the road markings. I pressed the shutter without really deciding to.",
+      "That's how the pictures I like usually happen. I've been out long enough to get cold, I've stopped thinking about composition, and something lines up for a second. Most evenings I'm too slow. That evening I wasn't.",
     ],
-    images: ["/images/finland/finland-07.webp", "/images/finland/finland-02.webp", "/images/finland/finland-10.jpg"],
+    images: [
+      { src: "/images/finland/finland-07.webp", alt: "An orange sunset over an empty crossing" },
+      { src: "/images/finland/finland-02.webp", alt: "Low sun over a green meadow and forest" },
+      { src: "/images/finland/finland-10.jpg", alt: "A birch-lined street in October, at dusk" },
+    ],
   },
   {
     slug: "geometry-of-gaudi",
     n: "002",
     title: "Geometry of Gaudí",
     location: "Barcelona, Spain",
-    year: "2024",
+    year: "2025 – 26",
     type: "Architecture",
     src: "/images/spain/spain-29.webp",
     ratio: "3/4",
-    excerpt: "Gaudí didn't build buildings. He built arguments — every curve a formal rebuttal to the straight line, every tile a sentence the walls are still finishing.",
+    excerpt: "Gaudí avoided straight lines wherever he could. Put one of his buildings on an ordinary street and the rest of the street starts to look stiff.",
     body: [
-      "Gaudí didn't build buildings. He built arguments. Every curve is a rebuttal to the straight line — a formal proof that the right angle has been lying to us for centuries. The columns of the Sagrada Família don't hold the ceiling up so much as they grow it, branching at their capitals like stone trees that have been reaching for the same light since 1882 and haven't given up.",
-      "I'd been told to come at dawn, before the tour groups arrive and the stone is still cold from the night. What nobody tells you is how physically strange it feels to stand in front of something that size — not humbling exactly, but destabilising. Like your sense of scale has been quietly recalibrated without your consent.",
-      "Through the lens I kept looking for the seams — the places where human decisions become visible. Gaudí's collaborators are still finishing what he started, and if you look closely you can find the transitions: where one century's stone meets another's, where the original drawings gave out and someone had to make a judgement call. The whole history of the building is written in those joints. The grand views are for postcards. The joints are for photographs.",
-      "The Gothic Quarter was the counter-argument. Walking back into the medieval city from the Eixample felt like leaving a solved equation for the problem it came from — narrow streets, stone worn to a shine by a thousand years of shoulders, balconies barely wide enough to stand on. I shot there for an entire afternoon and came out with seventeen frames I thought were any good. In Barcelona, seventeen is a lot.",
+      "Gaudí avoided straight lines wherever he could. The front of Casa Batlló ripples, its balconies look like masks, and the roof is covered in scales. There's nothing wrong with the buildings on either side. They just look stiff next to it.",
+      "The Sagrada Família does the same thing at a much bigger scale. The columns inside branch near the top like trees, and people have been building it since 1882. I'd been told to come at dawn, before the tour groups. What nobody mentioned is how odd it feels to stand in front of something that size. I wouldn't call it humbling. It was more that I lost track of how big I was.",
+      "Through the lens I kept looking for the joins: the places where newer stone meets older stone, and somebody had to work out what Gaudí would have wanted. You can find them if you look closely. I ended up more interested in those than in the wide view.",
+      "The Gothic Quarter was a relief after that. Narrow streets, worn stone, balconies barely wide enough to stand on, and a cathedral that goes straight up and means it. I spent a whole afternoon there and came out with seventeen frames I liked. For me that's a good day.",
     ],
-    images: ["/images/spain/spain-29.webp", "/images/spain/spain-30.webp", "/images/spain/spain-03.jpg", "/images/spain/spain-33.webp"],
+    images: [
+      { src: "/images/spain/spain-29.webp", alt: "The rippling front of Casa Batlló" },
+      { src: "/images/spain/spain-03.jpg", alt: "The two gatehouses of Park Güell against the pines" },
+      { src: "/images/spain/spain-33.webp", alt: "A painted dome, seen from directly below" },
+      { src: "/images/spain/spain-30.webp", alt: "The spires of Barcelona Cathedral" },
+    ],
   },
   {
     slug: "ice-season",
     n: "003",
     title: "Ice Season",
     location: "Tampere, Finland",
-    year: "2023",
+    year: "2025 – 26",
     type: "Landscape",
     src: "/images/finland/finland-13.webp",
     ratio: "4/3",
-    excerpt: "By January the lake is solid enough to walk on. The Finns do it without ceremony. I kept stopping to listen to the ice groan and reconsider.",
+    excerpt: "By January the lake is solid and people just walk out onto it. It took me longer.",
     body: [
-      "By January, Pyhäjärvi is solid. The Finns confirm this by simply walking out onto it — no ceremony, no pause to calculate, just the quiet confidence of people who have been doing this for a thousand winters. They drill holes in the ice with a corkscrew-looking tool and sit on stools and fish through them. They walk their dogs out there. They ski. The ice is infrastructure to them, not spectacle.",
-      "I couldn't manage that ease. I kept stopping out on the white, measuring my weight against the silence, following a set of tracks that someone had already made — reasoning that their survival was evidence for mine, then wondering if that was actually how structural loads worked. The ice makes a sound sometimes, a long low groan that travels across the whole surface at once like a thought passing through it. The Finns say this is normal. Fine, even. I chose to believe them.",
-      "The light in winter this far north is different in a way that resists description to anyone who hasn't stood under it. It comes in low and sideways, even at noon — never high enough to turn white, so it stays golden for hours. Everything casts a shadow twice its height. The lake amplifies all of this: that much flat white surface bouncing the light back upward, catching it from below, filling in shadows that would exist on any other landscape.",
-      "I shot mostly in the late afternoon, when the ice started drinking colour from the sky — blues first, then a long bruised pink, then the deep cold grey just before dark arrived with some permanence. The day's footprints — fishermen, walkers, what might have been a pair of skis — had filled with blue shadow by then and become the lines the composition already needed. Winter had done the work. I just had to notice it.",
+      "By January, Pyhäjärvi is solid. People here treat it as extra ground. They walk their dogs on it, ski across it, or drill a hole, sit down on a stool and fish. Nobody makes a thing of it.",
+      "I did. I kept stopping to listen, and I followed a set of tracks somebody else had left, on the theory that if the ice held them it would hold me. I'm not sure that's how ice works. Every so often it lets out a long, low groan that seems to come from everywhere at once. I was told this is normal, and I decided to believe it.",
+      "The light is the reason to go out there. The sun stays low all day, even at noon, so everything throws a long shadow, and the snow bounces the light back up from below. Trees and footprints look as if they're lit from two sides.",
+      "I shot mostly in the late afternoon. The snow goes blue first, then pink for a while, then grey. By then the day's footprints had filled with shadow and drawn lines right across the lake. That's most of what the first photograph is. I only had to notice them.",
     ],
-    images: ["/images/finland/finland-13.webp", "/images/finland/finland-12.jpg", "/images/finland/finland-16.jpg", "/images/finland/finland-15.jpg"],
+    images: [
+      { src: "/images/finland/finland-13.webp", alt: "Footprints crossing a frozen lake at night" },
+      { src: "/images/finland/finland-12.jpg", alt: "A snow-packed road running past a long white building" },
+      { src: "/images/finland/finland-16.jpg", alt: "Snow-covered rocks on the shore of a frozen lake" },
+      { src: "/images/finland/finland-15.jpg", alt: "Frosted grass with the sun coming through the pines" },
+    ],
   },
 ];
 

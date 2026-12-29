@@ -7,10 +7,10 @@ import { PhotoPlaceholder } from "@/components/ui/PhotoPlaceholder";
 gsap.registerPlugin(ScrollTrigger);
 
 const LINES = [
-  "PHOTOGRAPHY IS",
-  "NOT ABOUT",
-  "CAPTURING —",
-  "IT'S ABOUT SEEING.",
+  "I TAKE PHOTOS",
+  "TO LOOK LONGER",
+  "AT PLACES I'D",
+  "OTHERWISE WALK PAST.",
 ];
 
 export function StatementSection() {
@@ -82,10 +82,10 @@ export function StatementSection() {
           paddingTop: "1.25rem",
         }}>
           <span className="caps tracked text-dimmest" style={{ fontSize: "9px" }}>
-            On photography
+            Why I do this
           </span>
           <span className="caps tracked text-dimmest" style={{ fontSize: "9px" }}>
-            — GM, 2024
+            Garv Malik
           </span>
         </div>
       </div>
@@ -96,7 +96,7 @@ export function StatementSection() {
         marginTop: "0.5rem",
         flexShrink: 0,
       }}>
-        <PhotoPlaceholder ratio="3/4" src="/images/best-of-all/best-11.jpg" alt="A colourful Barcelona side street" />
+        <PhotoPlaceholder ratio="3/4" src="/images/best-of-all/best-11.jpg" alt="A city street closed off behind red and yellow barriers" />
       </div>
     </section>
   );

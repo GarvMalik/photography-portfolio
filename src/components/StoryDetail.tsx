@@ -85,7 +85,7 @@ export function StoryDetail({ story }: { story: Story }) {
         </h1>
 
         {/* Cover */}
-        <ClickableImg onOpen={openImage} src={story.images[0]} caption={`${story.title} — ${story.location}`} />
+        <ClickableImg onOpen={openImage} src={story.images[0].src} caption={story.images[0].alt} />
 
         {/* Body + embedded images interleaved */}
         {story.body.map((para, i) => (
@@ -97,14 +97,14 @@ export function StoryDetail({ story }: { story: Story }) {
               {para}
             </p>
             {story.images[i + 1] && (
-              <ClickableImg onOpen={openImage} src={story.images[i + 1]} caption={`${story.title} — ${story.location}`} />
+              <ClickableImg onOpen={openImage} src={story.images[i + 1].src} caption={story.images[i + 1].alt} />
             )}
           </div>
         ))}
 
         {/* Any remaining images */}
-        {story.images.slice(story.body.length + 1).map((src, i) => (
-          <ClickableImg onOpen={openImage} key={i} src={src} caption={`${story.title} — ${story.location}`} />
+        {story.images.slice(story.body.length + 1).map((img, i) => (
+          <ClickableImg onOpen={openImage} key={i} src={img.src} caption={img.alt} />
         ))}
       </article>
 

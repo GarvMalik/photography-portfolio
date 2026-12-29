@@ -13,11 +13,11 @@ const spaceGrotesk = Space_Grotesk({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: "GM — Photography", template: "%s — GM" },
-  description: "Photography by Garv Malik — a hobby and a way of seeing.",
+  title: { default: "Garv Malik | Photography", template: "%s | Garv Malik" },
+  description: "Photographs by Garv Malik, taken mostly in Finland, Spain and India.",
   openGraph: {
-    title: "GM — Photography", type: "website", siteName: "GM — Photography",
-    description: "Photography by Garv Malik — a hobby and a way of seeing.",
+    title: "Garv Malik | Photography", type: "website", siteName: "Garv Malik | Photography",
+    description: "Photographs by Garv Malik, taken mostly in Finland, Spain and India.",
     images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Street lamps glowing over a snow-covered forest path" }],
   },
   twitter: { card: "summary_large_image" },

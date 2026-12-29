@@ -542,7 +542,7 @@ function ExpandedImageViewer({ frame, onClose }: { frame: ReelFrame; onClose: ()
       />
       {frame.caption && (
         <div style={{
-          position: "absolute", bottom: "32px", left: 0, right: 0, textAlign: "center",
+          position: "absolute", bottom: "32px", left: 0, right: 0, textAlign: "center", padding: "0 var(--page-px)",
           fontSize: "12px", letterSpacing: "0.04em", color: "rgba(22,20,15,0.66)", fontStyle: "italic",
           opacity: zoom > 1.1 ? 0 : 1, transition: "opacity 0.3s",
           pointerEvents: "none",
